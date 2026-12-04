@@ -5,6 +5,7 @@ import { pickAnimals, pickAnimalExcept, ANIMAL_COUNT, MAX_REROLLS, EMOTES, emote
 
 const q = new URLSearchParams(location.search);
 const DELAY = +(q.get('delay') ?? 500);
+const LAG = +(q.get('lag') ?? 0); // ms before your action reaches the fake host (a slow link)
 const WALL = +(q.get('wall') || 0);
 const MOOD_MS = +(q.get('moods') || 0); // ?moods=3000: computers emote that often (screenshots)
 
@@ -79,7 +80,7 @@ export function createSession(opts, h) {
   setTimeout(() => { if (!closed) { h.onConn('open'); h.onLobby(lobby()); } }, 50);
   return {
     mode: opts.mode, cid: 'fake', isHost: true,
-    act: (a) => game && game.act(0, a),
+    act: (a) => { if (LAG) setTimeout(() => game && game.act(0, a), LAG); else if (game) game.act(0, a); },
     start() {
       if (closed || game) return; // like the room: a second Start is ignored
       const names = ['Momo', 'Yuzu', 'Kiwi'];

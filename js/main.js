@@ -1,6 +1,7 @@
 import { Table, tileHTML, roundName, playEmoteOn, emoteGestures } from './ui.js';
 import { codeForUrl, parseTableInput, scanTables } from './lan.js';
 import { animalSVG, ANIMAL_NAMES } from './animals.js';
+import { sortIds } from './tiles.js';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -792,7 +793,34 @@ function act(a) {
   const now = Date.now();
   if (sent && sent.view === view && now - sent.t < 1500) return;
   sent = { view, t: now };
+  if (a.type === 'discard') predictDiscard(a);
   session.act(a);
+}
+
+// Show your own discard at once instead of after the host's round trip (on a
+// slow link that felt like "I tapped and the tile left a second later"). The
+// host's next view replaces this guess; if it refused the move, that view simply
+// puts the tile back.
+function predictDiscard(a) {
+  const v = view;
+  if (!v || !table || !v.options || v.phase !== 'discard' || v.turn !== v.seat) return;
+  const all = v.drawn != null ? [...v.hand, v.drawn] : v.hand;
+  if (!all.includes(a.tile)) return;
+  const players = v.players.map((p, s) => (s !== v.seat ? p : {
+    ...p,
+    riichi: p.riichi || !!a.riichi,
+    handCount: p.handCount - 1,
+    discards: [...p.discards, { tile: a.tile, riichi: !!a.riichi, tsumogiri: a.tile === v.drawn, called: false }],
+  }));
+  const guess = {
+    ...v, players, phase: 'claim', options: null, claim: null, event: null, mustDiscard: false, waits: [], furiten: false,
+    hand: sortIds(all.filter((id) => id !== a.tile)), drawn: null,
+    claimTile: { tile: a.tile, from: v.seat }, lastDiscard: { seat: v.seat, tile: a.tile },
+  };
+  view = guess;
+  table.update(guess, ui);
+  sfx.discard();
+  prev = guess; // so the confirming view does not play the sound again
 }
 
 function onGameClick(e) {
