@@ -47,6 +47,12 @@ const mouth = (y = 43.2, c = INK) => line(`M29 ${y}q1.5 1.7 3 0q1.5 1.7 3 0`, c,
 const head = (f, d, rx = 21, ry = 19, cy = 36) => E(32, cy, rx, ry, f, ol(d));
 // ears, left side (mirrored for the right)
 const pointy = (f, d, inner) => P('M13.5 28L12.6 10.4Q13 7.8 15.6 9L29 19Z', f, ol(d)) + P('M16 23.6L15.8 13.4L25 19.6Z', inner);
+// bird feet, peeking out under the body (drawn first, so the body hides the legs' tops).
+// y: where the toes meet; dx: half the distance between the feet
+// webbed (duck, penguin): an orange paddle; otherwise three thin toes
+const feet = (y, { dx = 7, c = '#ffa53d', d = '#d9822b', webbed = false, leg = 5 } = {}) => both(webbed
+  ? line(`M${32 - dx} ${y - leg}V${y}`, d, 2.6) + P(`M${32 - dx - 5} ${y + 3.2}Q${32 - dx} ${y - 2.2} ${32 - dx + 5} ${y + 3.2}Q${32 - dx + 2.5} ${y + 2.1} ${32 - dx} ${y + 3.8}Q${32 - dx - 2.5} ${y + 2.1} ${32 - dx - 5} ${y + 3.2}Z`, c, ol(d, 1.2))
+  : line(`M${32 - dx} ${y - leg}V${y}M${32 - dx} ${y}l-3.2 2.9M${32 - dx} ${y}v3.8M${32 - dx} ${y}l3.2 2.9`, c, 2.1));
 const round = (f, d, inner, cx = 15.5, cy = 20, r = 6.5) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}"${ol(d)}/><circle cx="${cx}" cy="${cy}" r="${r * 0.55}" fill="${inner}"/>`;
 
 const DEFS = [
@@ -95,13 +101,13 @@ const DEFS = [
   }],
   ['Penguin', () => {
     const f = '#7083b4', d = '#3f4b6e', w = '#fffaf2';
-    return head(f, d) + both(E(25.4, 37.6, 9, 10.2, w)) + E(32, 45, 12.6, 8.8, w)
+    return feet(55, { webbed: true, dx: 7.5 }) + head(f, d) + both(E(25.4, 37.6, 9, 10.2, w)) + E(32, 45, 12.6, 8.8, w)
       + line('M30.4 17.6q1.6-4.4 4.6-3.4', d, 2) + eyes({ y: 36.6, dx: 6.6 })
       + P('M28.4 42.2Q32 39.4 35.6 42.2Q32 47 28.4 42.2Z', '#ffb44f', ol('#d9822b', 1)) + cheeks(44.2, 12.6, 0.6);
   }],
   ['Owl', () => {
     const f = '#c7b4ea', d = '#7d66b0';
-    return ears(P('M13.4 25L11.6 9.6Q12.4 8.2 14.6 9.4L24.6 19Z', f, ol(d))) + head(f, d)
+    return feet(53.4, { dx: 7, c: '#ffb44f', leg: 4 }) + ears(P('M13.4 25L11.6 9.6Q12.4 8.2 14.6 9.4L24.6 19Z', f, ol(d))) + head(f, d)
       + both(`<circle cx="24.6" cy="35" r="7.4" fill="#fff6e8"${ol(d, 1.3)}/>`)
       + eyes({ dx: 7.4, y: 35.4, r: 3 }) + P('M29.4 41.2H34.6L32 46.2Z', '#ffb44f', ol('#d9822b', 1))
       + line('M26.2 50.4l2 2 2-2M33.8 50.4l2 2 2-2', d, 1.4, ' opacity=".6"');
@@ -134,7 +140,7 @@ const DEFS = [
   ['Duck', () => {
     // mallard drake: green head, white collar, wide flat yellow bill
     const f = '#4f9e6a', d = '#2f6b45';
-    return P('M13 50Q32 60 51 50L49 56Q32 63 15 56Z', '#fffaf2', ol('#c9c2d2', 1.2))
+    return feet(58.4, { webbed: true, dx: 9 }) + P('M13 50Q32 60 51 50L49 56Q32 63 15 56Z', '#fffaf2', ol('#c9c2d2', 1.2))
       + head(f, d, 20, 18, 34) + E(32, 26, 12, 5, '#6fc08a', ' opacity=".35"')
       + eyes({ dx: 8.4, y: 31.6, r: 2.5 })
       + P('M18.6 42Q20 36.4 32 36.8Q44 36.4 45.4 42Q46 49.4 32 49.6Q18 49.4 18.6 42Z', '#ffc23d', ol('#d98a1f', 1.4))
@@ -200,7 +206,7 @@ const DEFS = [
   ['Shoebill', () => {
     // hashibirokō: grey-blue head, little back tuft, huge pale hooked bill, stern pale eyes
     const f = '#9eb0c4', d = '#5c6f86';
-    return P('M41 18Q47 10.6 50.4 13Q47.6 16.4 45 21Z', f, ol(d, 1.6)) + head(f, d, 20, 18, 31)
+    return feet(55, { dx: 11.5, c: '#6f7f93', d: '#4e5c6e', leg: 9 }) + P('M41 18Q47 10.6 50.4 13Q47.6 16.4 45 21Z', f, ol(d, 1.6)) + head(f, d, 20, 18, 31)
       + eyes({ dx: 8.6, y: 27.6, r: 2.4, iris: '#f3e7a6' }) + both(line('M20.4 23.6l5.2 1.4', d, 1.6))
       + P('M22.6 34Q32 31.4 41.4 34Q44.6 46 36.6 55.4Q33.6 59.4 32 61Q30.4 59.4 27.4 55.4Q19.4 46 22.6 34Z', '#e7ddc0', ol('#a39672', 1.5))
       + line('M32 35.6V58.6', '#a39672', 1.1, ' opacity=".7"') + P('M29.6 56.6Q32 62 34.4 56.6Q32 58.4 29.6 56.6Z', '#a39672')
@@ -227,7 +233,7 @@ const DEFS = [
   ['Tit', () => {
     // shijūkara: black cap and bib stripe, big white cheeks, a hint of yellow-green below
     const k = '#3a3446', d = '#5f5872';
-    return P('M14 48Q32 60 50 48Q49 56 32 57.6Q15 56 14 48Z', '#d9e7a0', ol('#9fb35c', 1.2))
+    return feet(58, { dx: 7, c: '#7a7290', d: '#5f5872' }) + P('M14 48Q32 60 50 48Q49 56 32 57.6Q15 56 14 48Z', '#d9e7a0', ol('#9fb35c', 1.2))
       + head('#fbfaf6', d, 20, 18.4, 35)
       // cap with a gently curved lower edge (no point down the middle)
       + P('M12 35Q12.4 16.6 32 16.6Q51.6 16.6 52 35Q46 30.4 39 30.2Q32 30.6 25 30.2Q18 30.4 12 35Z', k)
@@ -241,7 +247,7 @@ const DEFS = [
   ['Sparrow', () => {
     // chestnut cap, white cheeks with a black spot, little black bib
     const f = '#f4ead8', d = '#8a6440', cap = '#a8693c';
-    return head(f, d, 20.6, 18.6, 36) + P('M11.6 34Q12 17.6 32 17.4Q52 17.6 52.4 34Q46 26.4 32 26.8Q18 26.4 11.6 34Z', cap)
+    return feet(55.6, { dx: 7, c: '#d9a37a', d: '#8a6440' }) + head(f, d, 20.6, 18.6, 36) + P('M11.6 34Q12 17.6 32 17.4Q52 17.6 52.4 34Q46 26.4 32 26.8Q18 26.4 11.6 34Z', cap)
       + both(E(17.2, 40.4, 3, 2.4, '#3b2f45', ' opacity=".85"'))
       + eyes({ dx: 7.4, y: 34.6, r: 2.4 })
       + P('M29.2 40Q32 38.6 34.8 40L32 45Z', '#4a3a36')
@@ -250,7 +256,7 @@ const DEFS = [
   ['Kingfisher', () => {
     // kawasemi: turquoise head with a speckled crown, orange cheeks, white throat, long dark bill
     const b = '#3fa7c9', d = '#256f8a';
-    return P('M14.6 48Q32 60.6 49.4 48Q48.4 56.4 32 58Q15.6 56.4 14.6 48Z', '#f29a4e', ol('#c46b27', 1.2))
+    return feet(58.2, { dx: 6.5, c: '#ff6f5e', d: '#c9473a' }) + P('M14.6 48Q32 60.6 49.4 48Q48.4 56.4 32 58Q15.6 56.4 14.6 48Z', '#f29a4e', ol('#c46b27', 1.2))
       + head(b, d, 20.4, 18.6, 34)
       + both(`<circle cx="24" cy="22.6" r="1.1" fill="#bdeefc" opacity=".8"/><circle cx="28.6" cy="20.4" r="1" fill="#bdeefc" opacity=".8"/>`)
       + both(P('M12.6 34Q14 44 22.6 45Q25.4 40.4 23.4 35.6Q18 32.6 12.6 34Z', '#f7a35d'))
@@ -262,7 +268,7 @@ const DEFS = [
   ['Nuthatch', () => {
     // gojūkara: blue-grey cap, black eye stripe, white cheeks, buff flanks, pointed beak
     const g = '#8fa3c4', d = '#5a6b8c';
-    return P('M14 48Q32 59.6 50 48Q49 56 32 57.6Q15 56 14 48Z', '#f2c49a', ol('#c99666', 1.2))
+    return feet(58, { dx: 7, c: '#8a7a6a', d: '#5f5246' }) + P('M14 48Q32 59.6 50 48Q49 56 32 57.6Q15 56 14 48Z', '#f2c49a', ol('#c99666', 1.2))
       + head('#fdfaf4', d, 20.4, 18.6, 35)
       + P('M11.8 33.4Q12.2 16.6 32 16.6Q51.8 16.6 52.2 33.4Q47 28.4 32 28.4Q17 28.4 11.8 33.4Z', g)
       + both(P('M10.6 34.6Q18 31.6 27 33.6L26.6 36.6Q18 35.6 11.2 38.4Z', '#3a3446'))
