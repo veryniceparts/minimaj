@@ -140,7 +140,7 @@ const DEFS = [
   ['Duck', () => {
     // mallard drake: green head, white collar, wide flat yellow bill
     const f = '#4f9e6a', d = '#2f6b45';
-    return feet(58.4, { webbed: true, dx: 9 }) + P('M13 50Q32 60 51 50L49 56Q32 63 15 56Z', '#fffaf2', ol('#c9c2d2', 1.2))
+    return feet(59.4, { webbed: true, dx: 7.5 }) + E(32, 50.6, 15, 8.8, '#fffaf2', ol('#c9c2d2', 2))
       + head(f, d, 20, 18, 34) + E(32, 26, 12, 5, '#6fc08a', ' opacity=".35"')
       + eyes({ dx: 8.4, y: 31.6, r: 2.5 })
       + P('M18.6 42Q20 36.4 32 36.8Q44 36.4 45.4 42Q46 49.4 32 49.6Q18 49.4 18.6 42Z', '#ffc23d', ol('#d98a1f', 1.4))
@@ -231,17 +231,17 @@ const DEFS = [
       + eyes({ dx: 7.4, y: 31 }) + E(32, 39.6, 2.2, 1.8, '#5d6f8f') + cheeks(37.6, 12.6, 0.5);
   }],
   ['Tit', () => {
-    // shijūkara: black cap and bib stripe, big white cheeks, a hint of yellow-green below
+    // shijūkara: black cap, big white cheeks, a little black bib on its body
     const k = '#3a3446', d = '#5f5872';
-    return feet(58, { dx: 7, c: '#7a7290', d: '#5f5872' }) + P('M14 48Q32 60 50 48Q49 56 32 57.6Q15 56 14 48Z', '#d9e7a0', ol('#9fb35c', 1.2))
+    return feet(59.2, { dx: 6.5, c: '#7a7290', d: '#5f5872' }) + E(32, 51.8, 14, 7.2, '#f3efe6', ol(d, 2))
       + head('#fbfaf6', d, 20, 18.4, 35)
       // cap with a gently curved lower edge (no point down the middle)
       + P('M12 35Q12.4 16.6 32 16.6Q51.6 16.6 52 35Q46 30.4 39 30.2Q32 30.6 25 30.2Q18 30.4 12 35Z', k)
-      // short bib stripe on the chest, separated from the beak by white
-      + P('M29.8 46.4Q32 45.2 34.2 46.4L33.4 54.4Q32 55.8 30.6 54.4Z', k)
+      // short black bib on the little body, below the face
+      + P('M29.8 53Q32 52.2 34.2 53L33.2 57.2Q32 58.2 30.8 57.2Z', k)
       + eyes({ dx: 8, y: 30.6, r: 3, light: true })
-      // small grey beak, outlined so it reads as a beak (not a black stripe)
-      + P('M29.6 37.6Q32 36.2 34.4 37.6L32 41.8Z', '#6a6380', ol('#fbfaf6', 0.8))
+      // small dark beak
+      + P('M29.2 37.2Q32 35.6 34.8 37.2L32 41.4Z', '#3a3446')
       + cheeks(41.6, 11.8, 0.5);
   }],
   ['Sparrow', () => {
@@ -256,7 +256,7 @@ const DEFS = [
   ['Kingfisher', () => {
     // kawasemi: turquoise head with a speckled crown, orange cheeks, white throat, long dark bill
     const b = '#3fa7c9', d = '#256f8a';
-    return feet(58.2, { dx: 6.5, c: '#ff6f5e', d: '#c9473a' }) + P('M14.6 48Q32 60.6 49.4 48Q48.4 56.4 32 58Q15.6 56.4 14.6 48Z', '#f29a4e', ol('#c46b27', 1.2))
+    return feet(59.2, { dx: 6.5, c: '#ff6f5e', d: '#c9473a' }) + E(32, 51.2, 14.4, 7.6, '#f29a4e', ol('#c46b27', 2))
       + head(b, d, 20.4, 18.6, 34)
       + both(`<circle cx="24" cy="22.6" r="1.1" fill="#bdeefc" opacity=".8"/><circle cx="28.6" cy="20.4" r="1" fill="#bdeefc" opacity=".8"/>`)
       + both(P('M12.6 34Q14 44 22.6 45Q25.4 40.4 23.4 35.6Q18 32.6 12.6 34Z', '#f7a35d'))
@@ -268,7 +268,7 @@ const DEFS = [
   ['Nuthatch', () => {
     // gojūkara: blue-grey cap, black eye stripe, white cheeks, buff flanks, pointed beak
     const g = '#8fa3c4', d = '#5a6b8c';
-    return feet(58, { dx: 7, c: '#8a7a6a', d: '#5f5246' }) + P('M14 48Q32 59.6 50 48Q49 56 32 57.6Q15 56 14 48Z', '#f2c49a', ol('#c99666', 1.2))
+    return feet(59.2, { dx: 6.5, c: '#8a7a6a', d: '#5f5246' }) + E(32, 52.2, 14.4, 7, '#f2c49a', ol('#c99666', 2))
       + head('#fdfaf4', d, 20.4, 18.6, 35)
       + P('M11.8 33.4Q12.2 16.6 32 16.6Q51.8 16.6 52.2 33.4Q47 28.4 32 28.4Q17 28.4 11.8 33.4Z', g)
       + both(P('M10.6 34.6Q18 31.6 27 33.6L26.6 36.6Q18 35.6 11.2 38.4Z', '#3a3446'))
